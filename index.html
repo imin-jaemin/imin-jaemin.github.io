@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jaemin Choi — M.S. Student, Sogang University</title>
-  <meta name="description" content="Jaemin Choi is an M.S. student in Electronic Engineering at Sogang University working on efficient inference for vision foundation models: post-training quantization, KV cache compression, diffusion caching, and long-term memory.">
-  <meta name="theme-color" content="#FBFBFA">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+  <meta name="description" content="Jaemin Choi is an M.S. student in Electronic Engineering at Sogang University working on efficient AI systems for vision foundation models: post-training quantization, KV cache compression, and training-free acceleration.">
+  <meta name="theme-color" content="#F4F6FA">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2316244A'/><text x='32' y='42' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='27' font-weight='700' fill='white' letter-spacing='-1'>JM</text></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,12 +15,15 @@
 
   <style>
     :root {
-      --bg: #FBFBFA;
-      --surface: #EEF0F3;
-      --text: #22252B;
-      --muted: #6B717C;
-      --line: #E3E5E9;
-      --accent: #2F62A3;
+      --bg: #F4F6FA;
+      --surface: #E6EBF3;
+      --text: #121A2E;
+      --muted: #4A5468;
+      --line: #DCE2EC;
+      --accent: #1F4FB8;
+      --navy: #16244A;
+      --tint: #E7EEFC;
+      --tint-line: #BCD0F4;
       --serif: "Newsreader", "Noto Serif KR", Georgia, serif;
       --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     }
@@ -80,6 +83,7 @@
     }
     .role { color: var(--muted); margin: 0 0 2rem; line-height: 1.6; }
     .intro p.bio { margin: 0 0 1.1rem; max-width: 44rem; }
+    .intro p.bio strong { font-weight: 700; color: var(--text); }
 
     .interests { list-style: none; padding: 0; margin: 1.8rem 0 2rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .interests li {
@@ -137,13 +141,32 @@
     .pub .title { display: block; font-weight: 600; line-height: 1.5; }
     .pub .authors { display: block; font-size: 0.93rem; color: var(--muted); }
     .pub .authors b { color: var(--text); font-weight: 600; }
+    .pub .ws { display: block; margin-top: 0.45rem; padding-left: 0.75rem; border-left: 2px solid var(--line); font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
     .entries li.pub { grid-template-columns: 1fr; padding: 1.2rem 0; }
-    .pub .venue { display: block; font-size: 0.85rem; font-weight: 500; color: var(--accent); margin-bottom: 0.2rem; }
+    .pub .venues { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
+    .pub .venue {
+      display: inline-block;
+      font-size: 0.82rem; font-weight: 600; line-height: 1.4;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      color: #2F62A3;
+      background: #E8EFF8;
+      border: 1px solid #C9D8EC;
+    }
     .pub .refs { margin-top: 0.35rem; font-size: 0.88rem; display: flex; gap: 1rem; flex-wrap: wrap; }
 
     .pub .authors sup, .note sup { font-size: 0.7em; }
     .note { margin: -0.8rem 0 2rem; font-size: 0.85rem; color: var(--muted); }
     .entries.plain li { grid-template-columns: 1fr; }
+    .entries li.pub {
+      grid-template-columns: 1fr;
+      padding: 1.1rem 1.3rem;
+      margin-top: 0.9rem;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .entries li.pub + li.pub { border-top: 1px solid var(--line); }
     footer { padding: 3rem 0 4rem; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); }
 
     @media (max-width: 640px) {
@@ -152,6 +175,55 @@
       .portrait { order: -1; width: 12rem; margin-top: 0; }
       .entries li { grid-template-columns: 1fr; gap: 0.2rem; }
     }
+
+    /* ---------- Colour & depth ---------- */
+    header.bar { background: rgba(255,255,255,0.86); }
+    .home { color: var(--navy); font-weight: 500; }
+    nav a { color: var(--muted); font-weight: 500; }
+    nav a:hover { color: var(--accent); }
+    h1 { color: var(--navy); }
+    .role { color: var(--muted); }
+    .intro p.bio strong { color: var(--navy); }
+    .interests li {
+      background: var(--tint); border-color: var(--tint-line);
+      color: var(--accent); font-weight: 600;
+    }
+    .links a { font-weight: 500; }
+    .portrait { border-radius: 14px; box-shadow: 0 10px 30px -12px rgba(22,36,74,0.35); }
+
+    section { border-top-color: var(--line); }
+    h2 {
+      color: var(--navy);
+      padding-left: 0.85rem;
+      border-left: 4px solid var(--accent);
+      line-height: 1.2;
+    }
+    h3.group { color: var(--navy); border-bottom: 1px solid #C3CCDA; }
+
+    .entries li.pub {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      box-shadow: 0 1px 2px rgba(18,26,46,0.04);
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .entries li.pub:hover { border-color: var(--tint-line); box-shadow: 0 6px 18px -8px rgba(31,79,184,0.25); }
+    .pub .title { color: var(--text); }
+    .pub .authors { color: var(--muted); }
+    .pub .authors b { color: var(--navy); font-weight: 700; }
+    .pub .venue { color: var(--accent); background: var(--tint); border-color: var(--tint-line); }
+
+    .what strong { color: var(--navy); }
+    footer { color: var(--muted); }
+    .pub .refs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .ref-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.85rem; font-weight: 600; line-height: 1;
+      padding: 0.5rem 0.85rem;
+      border: 1px solid var(--line); border-radius: 8px;
+      background: #F7F9FC; color: var(--navy);
+      transition: border-color .15s ease, background .15s ease, color .15s ease;
+    }
+    .ref-btn:hover { text-decoration: none; border-color: var(--tint-line); background: var(--tint); color: var(--accent); }
   </style>
 </head>
 <body>
@@ -162,7 +234,7 @@
       <nav aria-label="Sections">
         <a href="#publications">Publications</a>
         <a href="#research">Research</a>
-        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
       </nav>
     </div>
   </header>
@@ -181,19 +253,18 @@
         <p class="bio">
           I'm an M.S. student at Sogang University, advised by Prof. Suk-Ju Kang in the
           <a href="https://vds.sogang.ac.kr/">VIDS Lab</a>.
-          I work on efficient inference for foundation models in computer vision:
+          I work on <strong>efficient AI systems</strong> for foundation models in computer vision:
           making them lighter and faster to run while keeping their performance.
         </p>
         <p class="bio">
-          My research covers post-training quantization, KV cache compression,
-          diffusion caching, and long-term memory for large vision models.
+          My research covers <strong>post-training quantization</strong>, <strong>KV cache compression</strong>,
+          and <strong>training-free acceleration</strong> for large vision models.
         </p>
 
         <ul class="interests" aria-label="Research interests">
           <li>Post-Training Quantization</li>
           <li>KV Cache Compression</li>
-          <li>Diffusion Caching</li>
-          <li>Long-Term Memory</li>
+          <li>Training-Free Acceleration</li>
         </ul>
 
         <div class="links">
@@ -215,34 +286,52 @@
       <h2>Publications</h2>
       <p class="note"><sup>*</sup> Equal contribution &nbsp;&nbsp; <sup>†</sup> Corresponding author</p>
 
-      <h3 class="group">Top-Tier Conference</h3>
+      <h3 class="group">Conference</h3>
       <ul class="entries">
         <li class="pub">
           <div class="what">
-            <span class="venue">The 41st Annual AAAI Conference on Artificial Intelligence (AAAI 2027)</span>
+            <span class="venues"><span class="venue">AAAI 2027</span></span>
             <span class="title">SparSTAR: Sparse Attention for Spatiotemporal Autoregressive Video Synthesis</span>
             <span class="authors">Jongbeom Lee<sup>*</sup>, Hyunwoo Yu<sup>*</sup>, Jincheol Yang, <b>Jaemin Choi</b>, Suk-Ju Kang<sup>†</sup></span>
           </div>
         </li>
         <li class="pub">
           <div class="what">
-            <span class="venue">Conference on Neural Information Processing Systems (NeurIPS 2026)</span>
+            <span class="venues"><span class="venue">NeurIPS 2026</span><span class="venue">AdaptFM Workshop @ ICML 2026</span></span>
             <span class="title">Post-Training Quantization with Gradient-Projected Fisher Approximation for Vision Transformers</span>
             <span class="authors">Jincheol Yang<sup>*</sup>, <b>Jaemin Choi</b><sup>*</sup>, Nahyun Lim<sup>*</sup>, Yun-Seong Jeong<sup>*</sup>, Matti Alexander Zinke<sup>*</sup>, Hyunwoo Yu<sup>*</sup>, Bongjoon Hyun, Kyomin Sohn, Suk-Ju Kang<sup>†</sup></span>
+            <div class="refs">
+              <a class="ref-btn" href="https://openreview.net/forum?id=ZWDJy4JaBH" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+                OpenReview
+              </a>
+            </div>
           </div>
         </li>
         <li class="pub">
           <div class="what">
-            <span class="venue">Conference on Neural Information Processing Systems (NeurIPS 2026)</span>
+            <span class="venues"><span class="venue">NeurIPS 2026</span><span class="venue">AdaptFM Workshop @ ICML 2026</span></span>
             <span class="title">SPA-Q: Structure-Preserving Adaptive Post-Training Quantization for Monocular Depth Estimation</span>
             <span class="authors"><b>Jaemin Choi</b><sup>*</sup>, Jincheol Yang<sup>*</sup>, Nahyun Lim<sup>*</sup>, Yun-Seong Jeong<sup>*</sup>, Matti Alexander Zinke<sup>*</sup>, Hyunwoo Yu<sup>*</sup>, Suk-Ju Kang<sup>†</sup></span>
+            <div class="refs">
+              <a class="ref-btn" href="https://arxiv.org/abs/2611.04491" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                arXiv
+              </a>
+            </div>
           </div>
         </li>
         <li class="pub">
           <div class="what">
-            <span class="venue">Conference on Neural Information Processing Systems (NeurIPS 2025)</span>
+            <span class="venues"><span class="venue">NeurIPS 2025</span></span>
             <span class="title">QSCA: Quantization with Self-Compensating Auxiliary for Monocular Depth Estimation</span>
             <span class="authors">Jincheol Yang<sup>*</sup>, <b>Jaemin Choi</b><sup>*</sup>, Matti Zinke<sup>*</sup>, Suk-Ju Kang<sup>†</sup></span>
+            <div class="refs">
+              <a class="ref-btn" href="https://openreview.net/forum?id=CGReBdzOdP" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+                OpenReview
+              </a>
+            </div>
           </div>
         </li>
       </ul>
@@ -251,51 +340,39 @@
       <ul class="entries">
         <li class="pub">
           <div class="what">
-            <span class="venue">International Conference on Machine Learning Workshop, AdaptFM (ICMLw 2026)</span>
-            <span class="title">Implicit Off-Diagonal Curvature Modeling via Gradient Projection for Post-Training Quantization of Vision Transformers</span>
-            <span class="authors">Jincheol Yang<sup>*</sup>, <b>Jaemin Choi</b><sup>*</sup>, Nahyun Lim<sup>*</sup>, Yun-Seong Jeong<sup>*</sup>, Matti Alexander Zinke<sup>*</sup>, Hyunwoo Yu<sup>*</sup>, Bongjoon Hyun, Kyomin Sohn, Suk-Ju Kang<sup>†</sup></span>
-          </div>
-        </li>
-        <li class="pub">
-          <div class="what">
-            <span class="venue">International Conference on Machine Learning Workshop, AdaptFM (ICMLw 2026)</span>
-            <span class="title">Structure-Preserving Adaptive Post-Training Quantization for Monocular Depth Estimation</span>
-            <span class="authors"><b>Jaemin Choi</b><sup>*</sup>, Jincheol Yang<sup>*</sup>, Nahyun Lim<sup>*</sup>, Yun-Seong Jeong<sup>*</sup>, Matti Alexander Zinke<sup>*</sup>, Hyunwoo Yu<sup>*</sup>, Suk-Ju Kang<sup>†</sup></span>
-          </div>
-        </li>
-        <li class="pub">
-          <div class="what">
-            <span class="venue">International Conference on Machine Learning Workshop, AdaptFM (ICMLw 2026)</span>
+            <span class="venues"><span class="venue">AdaptFM Workshop @ ICML 2026</span></span>
             <span class="title">Structural Outlier-Aware Post-Training Quantization for Monocular Depth Estimation</span>
             <span class="authors">Yun-Seong Jeong<sup>*</sup>, Jincheol Yang<sup>*</sup>, Nahyun Lim<sup>*</sup>, <b>Jaemin Choi</b><sup>*</sup>, Matti Alexander Zinke<sup>*</sup>, Suk-Ju Kang<sup>†</sup></span>
           </div>
         </li>
         <li class="pub">
           <div class="what">
-            <span class="venue">International Conference on Machine Learning Workshop, AdaptFM (ICMLw 2026)</span>
+            <span class="venues"><span class="venue">AdaptFM Workshop @ ICML 2026</span></span>
             <span class="title">Reducing Attention Distribution Error with Unified Tail Aggregation for Sparse Attention</span>
             <span class="authors">Hyunwoo Yu<sup>*</sup>, Jongbeom Lee<sup>*</sup>, <b>Jaemin Choi</b><sup>*</sup>, Jincheol Yang<sup>*</sup>, Yubin Cho<sup>*</sup>, Joonsik Nam, Seunghun Moon, Jung-Woo Chang, Bongjoon Hyun, Kyomin Sohn, Kyeongbo Kong, Suk-Ju Kang<sup>†</sup></span>
           </div>
         </li>
       </ul>
 
+      <!-- Hidden for now: Conference (SID 2026, ITC-CSCC 2025)
       <h3 class="group">Conference</h3>
       <ul class="entries">
         <li class="pub">
           <div class="what">
-            <span class="venue">Society for Information Display, Display Week (SID 2026)</span>
+            <span class="venues"><span class="venue">SID 2026</span></span>
             <span class="title">Enhancing Perceptual Quality on High-Resolution Displays: A Unified Deep Model for Super-Resolution and Deblurring</span>
             <span class="authors"><b>Jaemin Choi</b><sup>*</sup>, Matti Alexander Zinke<sup>*</sup>, Jincheol Yang<sup>*</sup>, Hyung Uk Cho, Hyunyoung Choi, SangGu Lee, Suk-Ju Kang<sup>†</sup></span>
           </div>
         </li>
         <li class="pub">
           <div class="what">
-            <span class="venue">International Technical Conference on Circuits/Systems, Computers, and Communications (ITC-CSCC 2025)</span>
+            <span class="venues"><span class="venue">ITC-CSCC 2025</span></span>
             <span class="title">Image Denoising Meets Quantization: Exploring the Effects of Post-Training Quantization</span>
             <span class="authors"><b>Jaemin Choi</b><sup>*</sup>, Jincheol Yang<sup>*</sup>, Matti Zinke<sup>*</sup>, Suk-Ju Kang<sup>†</sup></span>
           </div>
         </li>
       </ul>
+      -->
 
       <h3 class="group">Under Review</h3>
       <ul class="entries plain">
@@ -307,6 +384,18 @@
         </li>
         <li class="pub">
           <div class="what">
+            <span class="title">GPFA-Q: Gradient-Projected Reconstruction for Post-Training Quantization of Vision Transformers</span>
+            <span class="authors">Jincheol Yang<sup>*</sup>, <b>Jaemin Choi</b><sup>*</sup>, Nahyun Lim<sup>*</sup>, Yun-Seong Jeong<sup>*</sup>, JaeHyun Pyun<sup>*</sup>, Matti Alexander Zinke<sup>*</sup>, Hyunwoo Yu<sup>*</sup>, Suk-Ju Kang<sup>†</sup></span>
+          </div>
+        </li>
+        <li class="pub">
+          <div class="what">
+            <span class="title">ORA-R: Output-Referenced Head Adaptation after Encoder Reconstruction for Post-Training Quantization of Monocular Depth Models</span>
+            <span class="authors">Yunseong Jeong, Jincheol Yang, <b>Jaemin Choi</b>, Jaehyun Pyun, Nahyun Lim, Matti Zinke, Sung-Sik Cho, Sungwook Choi, Suk-Ju Kang<sup>†</sup></span>
+          </div>
+        </li>
+        <li class="pub">
+          <div class="what">
             <span class="title">Future-Query-Guided KV Cache Compression for Visual Autoregressive Modeling</span>
             <span class="authors">Jincheol Yang, Jaehyun Pyun, <b>Jaemin Choi</b>, Nahyun Lim, Hyunwoo Yu, Suk-Ju Kang<sup>†</sup></span>
           </div>
@@ -314,13 +403,13 @@
         <li class="pub">
           <div class="what">
             <span class="title">ResceneKV: Reconstruction-Error Selective KV Cache Eviction across Nested Scales for Visual Autoregressive Modeling</span>
-            <span class="authors"><b>Jaemin Choi</b>, Nahyun Lim, Jincheol Yang, Jongbeom Lee, Hyunwoo Yu, Matti Alexander Zinke, Suk-Ju Kang<sup>†</sup></span>
+            <span class="authors"><b>Jaemin Choi</b><sup>*</sup>, Nahyun Lim<sup>*</sup>, Jincheol Yang<sup>*</sup>, Jongbeom Lee, Hyunwoo Yu, Matti Alexander Zinke, Suk-Ju Kang<sup>†</sup></span>
           </div>
         </li>
         <li class="pub">
           <div class="what">
-            <span class="title">Towards a Low-Delta Oracle Policy for Improved Upper Bound in Sparse Attention</span>
-            <span class="authors">Hyunwoo Yu, Jongbeom Lee, <b>Jaemin Choi</b>, Jincheol Yang, Yubin Cho, Joonsik Nam, Seunghun Moon, Jung-Woo Chang, Bongjoon Hyun, Kyomin Sohn, Kyeongbo Kong, Suk-Ju Kang<sup>†</sup></span>
+            <span class="title">ReLook: Looking Closer for Less in Diffusion Vision-Language Models</span>
+            <span class="authors">Jaehyun Pyun, Seunghun Moon, Jincheol Yang, Yun-Seong Jeong, Sunwon Jang, Hyunwoo Yu, <b>Jaemin Choi</b>, Suk-Ju Kang<sup>†</sup></span>
           </div>
         </li>
         <li class="pub">
@@ -332,7 +421,7 @@
         <li class="pub">
           <div class="what">
             <span class="title">NBAFE: NPU-friendly Blur-Aware Frequency Enhancement for Single Image Defocus Deblurring</span>
-            <span class="authors"><b>Jaemin Choi</b>, Nahyun Lim, Matti Alexander Zinke, Jincheol Yang, Hyunyoung Choi, SangGu Lee, TaeSeok Jeong, Suk-Ju Kang<sup>†</sup></span>
+            <span class="authors"><b>Jaemin Choi</b><sup>*</sup>, Nahyun Lim<sup>*</sup>, Matti Alexander Zinke<sup>*</sup>, Jincheol Yang<sup>*</sup>, Hyunyoung Choi, SangGu Lee, TaeSeok Jeong, Suk-Ju Kang<sup>†</sup></span>
           </div>
         </li>
       </ul>
@@ -353,9 +442,9 @@
       </ul>
     </section>
 
-    <!-- ========== Experience ========== -->
-    <section id="experience">
-      <h2>Experience</h2>
+    <!-- ========== Education ========== -->
+    <section id="education">
+      <h2>Education</h2>
       <ul class="entries">
         <li>
           <span class="when">Mar 2025 – Present</span>
